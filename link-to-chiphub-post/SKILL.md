@@ -12,8 +12,8 @@ Convert a URL into a ChipHub article, save it into `~/source/chiphub_top/src/con
 Reuse the existing `link-to-wechat-article` skill for the **fetching logic** and the **writing logic**.
 
 Specifically:
-- Use `~/.openclaw/workspace/skills/link-to-wechat-article/scripts/fetch-source.sh` for source extraction.
-- Read `~/.openclaw/workspace/skills/link-to-wechat-article/references/style-rules.md` before drafting.
+- Use the sibling skill's `../link-to-wechat-article/scripts/fetch-source.sh` (installed at `~/.agents/skills/link-to-wechat-article/`) for source extraction.
+- Read this skill's `references/style-rules.md` and `references/chiphub-writing-rules.md` before drafting.
 - If the source is strongly opinionated/emotional/viral, also read `references/article-teardown.md` from that skill and do a quick internal teardown before rewriting.
 - Do **not** call `~/source/chiphub_top` repo-side ingestion/generation scripts for writing the article body.
 
@@ -26,10 +26,10 @@ The repo is only the publication target.
 Run:
 
 ```bash
-/Users/admin/.openclaw/workspace/skills/link-to-wechat-article/scripts/fetch-source.sh "<URL>" /tmp/chiphub-source.md
+~/.agents/skills/link-to-wechat-article/scripts/fetch-source.sh "<URL>" "$WORKDIR/chiphub-source.md"
 ```
 
-Then inspect the fetched file.
+`$WORKDIR` is any durable scratch folder for this run (not the repo). Then inspect the fetched file.
 If the fetched content is mostly junk, login walls, CAPTCHA, or chrome noise, stop and tell the user extraction failed.
 
 ### 2. Rewrite using this skill's website house style
@@ -92,7 +92,7 @@ Default behavior: write the markdown file only.
 If the user explicitly asks to publish / commit / push, then run:
 
 ```bash
-/Users/admin/.openclaw/workspace/skills/link-to-chiphub-post/scripts/publish-to-chiphub.sh <markdown-file> "<commit-message>"
+~/.agents/skills/link-to-chiphub-post/scripts/publish-to-chiphub.sh <markdown-file> "<commit-message>"
 ```
 
 This script:

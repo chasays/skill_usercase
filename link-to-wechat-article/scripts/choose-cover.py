@@ -6,8 +6,8 @@ from pathlib import Path
 IMAGE_EXTS = {'.png', '.jpg', '.jpeg', '.webp', '.gif'}
 BAD_HINTS = ['wxlogo', 'icon', 'avatar', 'logo', 'placeholder', 'emoji', 'res.wx.qq.com']
 FALLBACKS = [
-    Path('/Users/admin/.openclaw/workspace/post-to-wechat/daily-ai-news-cover-2026-03-10.png'),
-    Path('/Users/admin/.openclaw/workspace/post-to-wechat/cover-2026-03-10.png'),
+    Path.home() / ('.openclaw/workspace/post-to-wechat/daily-ai-news-cover-2026-03-10.png'),
+    Path.home() / ('.openclaw/workspace/post-to-wechat/cover-2026-03-10.png'),
 ]
 
 

@@ -33,7 +33,7 @@ When the user sends a link and wants a公众号 draft, do this sequence directly
 Use the bundled fetch script:
 
 ```bash
-/Users/admin/.openclaw/workspace/skills/link-to-wechat-article/scripts/fetch-source.sh "<URL>" /tmp/link-source.md
+~/.agents/skills/link-to-wechat-article/scripts/fetch-source.sh "<URL>" /tmp/link-source.md
 ```
 
 Behavior:
@@ -93,13 +93,13 @@ author: 小叉
 Suggested location:
 
 ```bash
-mkdir -p /Users/admin/.openclaw/workspace/post-to-wechat/$(date +%F)
+mkdir -p ~/.openclaw/workspace/post-to-wechat/$(date +%F)
 ```
 
 Use a descriptive file name such as:
 
 ```text
-/Users/admin/.openclaw/workspace/post-to-wechat/YYYY-MM-DD/<slug>.md
+~/.openclaw/workspace/post-to-wechat/YYYY-MM-DD/<slug>.md
 ```
 
 Title rules:
@@ -116,7 +116,7 @@ Summary rules:
 Before API publish, resolve a cover automatically:
 
 ```bash
-/Users/admin/.openclaw/workspace/skills/link-to-wechat-article/scripts/choose-cover.py <markdown-file> [source-file]
+~/.agents/skills/link-to-wechat-article/scripts/choose-cover.py <markdown-file> [source-file]
 ```
 
 Selection order:
@@ -135,8 +135,8 @@ Prefer API publishing. Do not use Chrome unless the user explicitly asks.
 Run:
 
 ```bash
-COVER=$( /Users/admin/.openclaw/workspace/skills/link-to-wechat-article/scripts/choose-cover.py <markdown-file> [source-file] )
-node /Users/admin/.openclaw/workspace/skills/baoyu-post-to-wechat/scripts/wechat-api.ts <markdown-file> --theme default --color blue --cover "$COVER"
+COVER=$( ~/.agents/skills/link-to-wechat-article/scripts/choose-cover.py <markdown-file> [source-file] )
+node ~/.agents/skills/baoyu-post-to-wechat/scripts/wechat-api.ts <markdown-file> --theme default --color blue --cover "$COVER"
 ```
 
 Notes:

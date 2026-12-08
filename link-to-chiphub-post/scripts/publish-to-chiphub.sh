@@ -22,20 +22,20 @@ if [[ ! -d "$REPO/.git" ]]; then
 fi
 
 mkdir -p "$TARGET_DIR"
-cp "$MD_FILE" "$TARGET_DIR/"
+if [[ "$(cd "$(dirname "$MD_FILE")" && pwd)" != "$TARGET_DIR" ]]; then cp "$MD_FILE" "$TARGET_DIR/"; fi
 
 cd "$REPO"
 npm run build
 
-git add "$TARGET_DIR/$(basename "$MD_FILE")"
-git add dist >/dev/null 2>&1 || true
+git add -- "$TARGET_DIR/$(basename "$MD_FILE")"
 
 if git diff --cached --quiet; then
   echo "No changes to commit."
   exit 0
 fi
 
-git commit -m "$COMMIT_MSG"
-git push
+# Commit only the article path so unrelated local edits are never swept in
+git commit -m "$COMMIT_MSG" -- "$TARGET_DIR/$(basename "$MD_FILE")"
+git push origin HEAD
 
 echo "Published $(basename "$MD_FILE") to $REPO"
