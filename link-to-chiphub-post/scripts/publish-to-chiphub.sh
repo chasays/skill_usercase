@@ -22,7 +22,8 @@ if [[ ! -d "$REPO/.git" ]]; then
 fi
 
 mkdir -p "$TARGET_DIR"
-if [[ "$(cd "$(dirname "$MD_FILE")" && pwd)" != "$TARGET_DIR" ]]; then cp "$MD_FILE" "$TARGET_DIR/"; fi
+# Compare physical paths: ~/source is a symlink, so the same folder can appear under two names
+if [[ "$(cd "$(dirname "$MD_FILE")" && pwd -P)" != "$(cd "$TARGET_DIR" && pwd -P)" ]]; then cp "$MD_FILE" "$TARGET_DIR/"; fi
 
 cd "$REPO"
 npm run build
